@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day's Birthday Party</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Just+Me+Again+Down+Here&family=Martian+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Pantalla inicial -->
+  <main class="scene">
+    <header class="hero-copy">
+      <p class="eyebrow">You got a</p>
+      <h1 class="title">Card</h1>
+    </header>
+
+    <div class="mailbox-area">
+      <img src="assets/buzonn.png" alt="buzon" class="mailbox-img" />
+      <button type="button" class="open-btn" id="openMailboxBtn">Open</button>
+    </div>
+  </main>
+
+<!-- Modal con el sobre y la tarjeta -->
+  <div class="envelope-modal" id="envelopeModal" aria-hidden="true">
+    <div class="envelope-backdrop" id="closeModalBackdrop"></div>
+
+    <div class="envelope-stage">
+      <button type="button" class="close-btn" id="closeModalBtn" aria-label="Cerrar">✕</button>
+
+      <div class="envelope-wrapper" id="envelopeWrapper" role="button" tabindex="0" aria-label="Abrir sobre">
+        <!-- Capa 1: Fondo trasero y triángulo superior trasero -->
+        <img src="assets/sobre.svg" alt="" class="env-layer env-back" />
+        <img src="assets/solapa-abierta.svg" alt="" class="env-layer env-back-top" />
+
+        <!-- Capa 2: Tarjeta que sube al abrir -->
+        <div class="card-slot">
+          <img src="assets/invitacion-day.svg" alt="Invitación de cumpleaños de Day" class="card-img" />
+        </div>
+
+        <!-- Capa 3: Dobleces frontales (tapan la parte inferior de la tarjeta) -->
+        <img src="assets/solapa-izq.svg" alt="" class="env-layer flap-left" />
+        <img src="assets/solapa-derecha.svg" alt="" class="env-layer flap-right" />
+        <img src="assets/solapa-inferior.svg" alt="" class="env-layer flap-bottom" />
+
+        <div class="envelope-note" aria-hidden="true">
+          <p class="note-line">Jan 02</p>
+          <p class="note-line">4:00 pm</p>
+          <p class="note-line">Adress:</p>
+          <p class="note-line">Juarez, N.L</p>
+        </div>
+
+        <!-- Capa 4: Solapa superior que gira al abrir -->
+        <img src="assets/carta-solapa.svg" alt="" class="env-layer env-flap" />
+      </div>
+
+      <p class="tap-hint" id="tapHint">Toca el sobre para abrirlo</p>
+    </div>
+  </div>
+
+  <script>
+    const openMailboxBtn = document.getElementById('openMailboxBtn');
+    const envelopeModal = document.getElementById('envelopeModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const closeModalBackdrop = document.getElementById('closeModalBackdrop');
+    const envelopeWrapper = document.getElementById('envelopeWrapper');
+    const tapHint = document.getElementById('tapHint');
+
+    function openModal() {
+      envelopeModal.classList.add('is-visible');
+      envelopeModal.setAttribute('aria-hidden', 'false');
+      envelopeWrapper.classList.remove('is-open');
+      tapHint.textContent = 'Toca el sobre para abrirlo';
+    }
+
+    function closeModal() {
+  if (envelopeModal.contains(document.activeElement)) {
+    document.activeElement.blur();
+  }
+  envelopeModal.classList.remove('is-visible');
+  envelopeModal.setAttribute('aria-hidden', 'true');
+  envelopeWrapper.classList.remove('is-open');
+  openMailboxBtn.focus();
+}
+
+    function toggleEnvelope() {
+      const opened = envelopeWrapper.classList.toggle('is-open');
+      tapHint.textContent = opened ? 'Toca de nuevo para guardar' : 'Toca el sobre para abrirlo';
+    }
+
+    openMailboxBtn.addEventListener('click', openModal);
+    closeModalBtn.addEventListener('click', closeModal);
+    closeModalBackdrop.addEventListener('click', closeModal);
+
+    envelopeWrapper.addEventListener('click', toggleEnvelope);
+    envelopeWrapper.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleEnvelope();
+      }
+    });
+  </script>
+</body>
+</html>
